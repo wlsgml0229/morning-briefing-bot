@@ -1,0 +1,31 @@
+# ============================================
+# Morning Briefing Bot - GitLab CI/CD Pipeline
+# ============================================
+# 스케줄 설정: GitLab > CI/CD > Schedules > */10 * * * * (10분 간격)
+# 실제 발송 시각은 CI/CD Variables의 BRIEFING_TIME으로 제어
+#
+# 필수 CI/CD Variables:
+#   - JIRA_BASE_URL
+#   - JIRA_API_TOKEN
+#   - JIRA_USER_EMAIL
+#   - JIRA_CUSTOM_FIELD_ID
+#   - CLAUDE_API_KEY
+#   - SLACK_WEBHOOK_URL
+#   - BRIEFING_TIME (기본: 08:30)
+#   - BRIEFING_TIME_WINDOW (기본: 5)
+#   - TIMEZONE (기본: Asia/Seoul)
+# ============================================
+
+stages:
+  - run
+
+morning_briefing:
+  stage: run
+  image: python:3.11-slim
+  script:
+    - pip install --no-cache-dir -r requirements.txt
+    - python main.py
+  only:
+    - schedules
+  tags:
+    - docker

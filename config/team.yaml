@@ -1,0 +1,23 @@
+# ============================================
+# 프론트엔드 팀원 목록 (JIRA Cloud - accountId 방식)
+# ============================================
+# 팀원 추가/제거는 이 파일 수정만으로 가능합니다.
+# 코드 수정 불필요.
+#
+# accountId 조회 방법:
+# GET https://{your-domain}.atlassian.net/rest/api/3/user/search?query={email}
+# Authorization: Basic base64(email:api_token)
+# 또는 JIRA 웹에서 프로필 클릭 → URL의 accountId 파라미터 확인
+# ============================================
+
+team:
+  name: "프론트엔드팀"
+  members:
+    - display_name: "김진희"
+      email: "wlsgml0229@incross.com"
+      jira_account_id: "712020:1e6768b4-35d1-43a2-b3d3-7f2ca005d04d"
+
+    # 추후 팀원 추가 예시
+    # - display_name: "이민수"
+    #   email: "minsu@incross.com"
+    #   jira_account_id: ""
